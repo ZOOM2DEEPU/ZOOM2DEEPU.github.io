@@ -17,7 +17,16 @@ body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(42,42,68,.5);display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--accent)}.nav-logo span{color:var(--text-muted);font-weight:300}
 .nav-links{display:flex;gap:2rem;list-style:none}.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .3s}.nav-links a:hover{color:var(--accent)}
-.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem}.hero-content{max-width:800px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem;justify-content:space-between;gap:4rem}.hero-content{max-width:800px;flex-shrink:1}
+.hero-terminal{flex-shrink:0;width:420px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(26,26,46,.8);border-bottom:1px solid var(--border)}
+.term-dot{width:10px;height:10px;border-radius:50%}.term-dot.r{background:#ef4444}.term-dot.y{background:#fbbf24}.term-dot.g{background:#22c55e}
+.term-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);margin-left:8px}
+.term-body{padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.9}
+.term-body .cm{color:var(--text-muted)}.term-body .kw{color:#c084fc}.term-body .ty{color:var(--accent2)}.term-body .str{color:var(--accent)}.term-body .num{color:var(--warm)}.term-body .fn{color:var(--gold)}.term-body .op{color:var(--text-dim)}
+.term-body .prompt{color:var(--accent)}.term-body .cmd{color:var(--text)}.term-body .ok{color:var(--accent)}
+.term-cursor{display:inline-block;width:8px;height:15px;background:var(--accent);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}.hero-tag::before{content:'';width:40px;height:1px;background:var(--accent)}
 .hero-name{font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:1rem;background:linear-gradient(135deg,var(--text),var(--text-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-title{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:300;color:var(--text-dim);margin-bottom:2rem}.hero-title em{font-style:normal;color:var(--accent);font-weight:500}
@@ -78,7 +87,7 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);text-align:center;fo
 .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px}
 .lightbox-close{position:absolute;top:20px;right:20px;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:2.5rem;cursor:pointer;background:rgba(0,0,0,.4);border:none;padding:.5rem 1rem;border-radius:8px}.lb-prev{left:20px}.lb-next{right:20px}
-@media(max-width:768px){section,.hero{padding:4rem 1.5rem}nav{padding:1rem 1.5rem}.nav-links{display:none}.projects-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.awards-bar{padding:1rem 1.5rem}.contact-links{flex-direction:column;align-items:center}.expand-gallery{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+@media(max-width:768px){section,.hero{padding:4rem 1.5rem}nav{padding:1rem 1.5rem}.nav-links{display:none}.hero-terminal{display:none}.projects-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.awards-bar{padding:1rem 1.5rem}.contact-links{flex-direction:column;align-items:center}.expand-gallery{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
 .bd rect,.bd line,.bd path,.bd circle,.bd text{transition:opacity .3s}
 .bd text.lbl{fill:var(--accent);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700}
 .bd text.sub{fill:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:7.5px}
@@ -106,7 +115,31 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);text-align:center;fo
 <p class="hero-title">I build things that <em>move</em>, <em>sense</em>, and <em>solve</em></p>
 <p class="hero-desc">Embedded systems. Robotics. IoT. Product development. From patented airport trolleys to microplastic separators — I design, prototype, and ship hardware that works in the real world.</p>
 <div class="hero-stats"><div class="stat"><span class="stat-num">19</span><span class="stat-label">Projects</span></div><div class="stat"><span class="stat-num">2</span><span class="stat-label">Patents</span></div><div class="stat"><span class="stat-num">3</span><span class="stat-label">Awards</span></div><div class="stat"><span class="stat-num">5</span><span class="stat-label">Languages</span></div></div>
-</div></section>
+</div>
+
+<div class="hero-terminal">
+<div class="term-bar"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span class="term-title">deepu@workshop:~</span></div>
+<div class="term-body">
+<span class="cm">// current_state.h</span><br>
+<span class="kw">struct</span> <span class="ty">Engineer</span> {<br>
+&nbsp;&nbsp;<span class="kw">const</span> <span class="ty">char*</span> <span class="fn">focus</span> = <span class="str">"mechatronics"</span>;<br>
+&nbsp;&nbsp;<span class="ty">int</span> <span class="fn">patents_granted</span> = <span class="num">2</span>;<br>
+&nbsp;&nbsp;<span class="ty">int</span> <span class="fn">patents_pending</span> = <span class="num">1</span>;<br>
+&nbsp;&nbsp;<span class="ty">bool</span> <span class="fn">building</span> = <span class="kw">true</span>;<br>
+&nbsp;&nbsp;<span class="ty">char*</span> <span class="fn">tools</span>[] = {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"ESP32"</span>, <span class="str">"BLDC"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"SolidWorks"</span>, <span class="str">"FusionCAD"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"KiCad"</span>, <span class="str">"Python"</span><br>
+&nbsp;&nbsp;};<br>
+};<br>
+<br>
+<span class="prompt">$</span> <span class="cmd">make deploy</span><br>
+&nbsp;&nbsp;<span class="ok">&#10003; shipping since 2021</span><br>
+<span class="prompt">$</span> <span class="term-cursor"></span>
+</div>
+</div>
+
+</section>
 
 <div class="awards-bar"><div class="award-chip">&#127942; IEEE YESIST12 Best Project 2023</div><div class="award-chip">&#129351; VelTech Ideathon — 1st Prize</div><div class="award-chip">&#129351; Tiruppur Road Safety — 1st Prize</div><div class="award-chip">&#128220; Patent Granted — Airport Trolley</div><div class="award-chip">&#9203; Patent Pending — Microplastic Separator</div><div class="award-chip">&#128747; DGCA Licensed Drone Pilot</div></div>
 
